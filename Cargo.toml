@@ -1,0 +1,22 @@
+[package]
+name = "wavedesk-recorder"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Lightweight local Windows audio recorder and playback tool"
+readme = "README.md"
+build = "build.rs"
+
+[dependencies]
+cpal = "=0.15.3"
+hound = "=3.5.1"
+symphonia = { version = "=0.5.4", default-features = false, features = ["aac", "isomp4", "wav", "pcm"] }
+windows-sys = { version = "=0.59.0", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Controls", "Win32_UI_Shell", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_System_SystemInformation"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+

@@ -1,0 +1,13 @@
+/target/
+/dist/
+/QA-*/
+/*.exe
+/*.pdb
+/*.dll
+/*.log
+/*.bmp
+/Recordings/
+/regression-fixture.m4a
+*.user
+.DS_Store
+Thumbs.db
